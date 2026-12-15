@@ -2,6 +2,7 @@
 
 Newest on top. Format: `date | area | what changed and why`.
 
+2026-12-15 | results+docs | real SciFact run (results.md/json), README with the headline/tables/chart/failure/limits, quality-vs-latency chart, demo tape | publish the measured findings
 2026-12-15 | deps | add uv.lock | reproducible installs via uv sync
 2026-12-15 | chart | dash the BM25 line so it stays visible when it coincides with hybrid (alpha=0) | honest chart when two retrievers overlap
 2026-12-15 | ci | GitHub Actions: lint (ruff+mypy), offline tests, tiny-fixture eval gate; separate manual benchmark workflow | gate every push without the full dataset
