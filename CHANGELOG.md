@@ -2,6 +2,7 @@
 
 Newest on top. Format: `date | area | what changed and why`.
 
+2026-12-15 | dense | model2vec potion-base-8M static embeddings + exact cosine retrieval | fast keyless dense stage-1, same encoder as rag-eval-lab
 2026-12-15 | bm25 | hand-written BM25 Okapi (k1=1.5, b=0.75) with precomputed postings | reproducible, offline stage-1 lexical retrieval
 2026-12-15 | metrics | tokeniser + binary-relevance nDCG@10, Recall@100, MRR@10, top-1, checked against hand-computed values | make retrieval quality a number CI can gate
 2026-12-15 | data | BEIR loader (corpus/queries/qrels) + SciFact downloader + value types + tiny offline fixture | load a real benchmark without committing raw data
