@@ -2,6 +2,7 @@
 
 Newest on top. Format: `date | area | what changed and why`.
 
+2026-12-15 | bm25 | hand-written BM25 Okapi (k1=1.5, b=0.75) with precomputed postings | reproducible, offline stage-1 lexical retrieval
 2026-12-15 | metrics | tokeniser + binary-relevance nDCG@10, Recall@100, MRR@10, top-1, checked against hand-computed values | make retrieval quality a number CI can gate
 2026-12-15 | data | BEIR loader (corpus/queries/qrels) + SciFact downloader + value types + tiny offline fixture | load a real benchmark without committing raw data
 2026-12-15 | scaffold | pyproject (uv build, ruff, mypy strict, pytest), MIT licence, gitignore, package init | stand up a keyless, CI-checkable lab
