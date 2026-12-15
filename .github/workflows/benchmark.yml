@@ -18,14 +18,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-      - name: Set up Python
-        run: uv python install 3.12
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
       - name: Install project
-        run: uv pip install --system -e .
+        run: uv sync --frozen
       - name: Run benchmark
-        run: python scripts/run_benchmark.py --bench-queries ${{ github.event.inputs.bench_queries }}
+        run: uv run python scripts/run_benchmark.py --bench-queries ${{ github.event.inputs.bench_queries }}
       - name: Upload results
         uses: actions/upload-artifact@v4
         with:

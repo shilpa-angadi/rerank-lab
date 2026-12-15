@@ -2,6 +2,7 @@
 
 Newest on top. Format: `date | area | what changed and why`.
 
+2026-12-15 | ci | fix workflows: uv sync + uv run into a project venv (the --system install hit the runner's externally-managed Python) | make CI actually run
 2026-12-15 | results+docs | real SciFact run (results.md/json), README with the headline/tables/chart/failure/limits, quality-vs-latency chart, demo tape | publish the measured findings
 2026-12-15 | deps | add uv.lock | reproducible installs via uv sync
 2026-12-15 | chart | dash the BM25 line so it stays visible when it coincides with hybrid (alpha=0) | honest chart when two retrievers overlap
