@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Benchmark data: the SciFact corpus is downloaded on demand, never committed
+data/
+
+# Local-only notes, plans and walkthroughs (never committed; public docs stay tracked)
+.local/
+local/
+private/
+scratch/
+notes/
+.claude/
+CLAUDE.md
+AGENTS.md
+PORTFOLIO_PLAN*.md
+ROLE_GAPS*.md
+NOTES*.md
+TODO*.md
+PLAN*.md
+*WALKTHROUGH*.md
+*walkthrough*.md
+*INTERVIEW*.md
+*.private.md
+
+# Demo artifacts: the tape is tracked; the rendered GIF lives on the demo-media branch
+demo/*.gif
+demo/*.mp4
+
+# OS / editor
+.DS_Store
