@@ -2,6 +2,7 @@
 
 Newest on top. Format: `date | area | what changed and why`.
 
+2026-12-15 | chart | dash the BM25 line so it stays visible when it coincides with hybrid (alpha=0) | honest chart when two retrievers overlap
 2026-12-15 | ci | GitHub Actions: lint (ruff+mypy), offline tests, tiny-fixture eval gate; separate manual benchmark workflow | gate every push without the full dataset
 2026-12-15 | cli+run | Typer CLI (eval/query/bench), orchestration with cross-encoder score cache, report writer, benchmark + eval-gate scripts | one code path for the CLI and the manual benchmark
 2026-12-15 | chart | matplotlib nDCG@10 vs added-rerank-latency curve, one line per retriever, light theme | show the quality/latency tradeoff at a glance

@@ -36,11 +36,22 @@ def render(curves: list[Curve], out_path: Path | str, *, title: str = "") -> Pat
     ax.set_facecolor("white")
 
     colours = {"BM25": "#1f77b4", "dense": "#d62728", "hybrid": "#2ca02c"}
+    # BM25 and hybrid can coincide (if the dev sweep sets the dense weight to 0); a dashed BM25 line
+    # stays visible when it sits exactly under hybrid, rather than being hidden by it.
+    styles = {"BM25": "--", "dense": "-", "hybrid": "-"}
     for curve in curves:
         xs = [p.added_latency_ms for p in curve.points]
         ys = [p.ndcg10 for p in curve.points]
         colour = colours.get(curve.retriever)
-        ax.plot(xs, ys, marker="o", label=curve.retriever, color=colour, linewidth=1.8)
+        ax.plot(
+            xs,
+            ys,
+            marker="o",
+            label=curve.retriever,
+            color=colour,
+            linewidth=1.8,
+            linestyle=styles.get(curve.retriever, "-"),
+        )
         for p in curve.points:
             if p.k:
                 ax.annotate(
