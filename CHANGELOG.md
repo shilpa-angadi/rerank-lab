@@ -2,6 +2,7 @@
 
 Newest on top. Format: `date | area | what changed and why`.
 
+2026-12-15 | rerank | fastembed cross-encoder (Xenova/ms-marco-MiniLM-L-6-v2, ONNX, no torch) reranking top-k + tests | stage-2 reranking of stage-1 candidates
 2026-12-15 | hybrid | weighted RRF fusion (c=60) of BM25 and dense + dev-split alpha sweep + retriever tests | pick the fusion weight on dev, never on the test queries
 2026-12-15 | dense | model2vec potion-base-8M static embeddings + exact cosine retrieval | fast keyless dense stage-1, same encoder as rag-eval-lab
 2026-12-15 | bm25 | hand-written BM25 Okapi (k1=1.5, b=0.75) with precomputed postings | reproducible, offline stage-1 lexical retrieval
