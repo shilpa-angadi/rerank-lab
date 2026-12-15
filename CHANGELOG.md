@@ -2,6 +2,7 @@
 
 Newest on top. Format: `date | area | what changed and why`.
 
+2026-12-15 | eval | k-sweep eval (10/20/50/100) scoring the pool once per query + failure analysis + pipeline tests | measure rerank gain honestly, Recall@100 as the ceiling
 2026-12-15 | rerank | fastembed cross-encoder (Xenova/ms-marco-MiniLM-L-6-v2, ONNX, no torch) reranking top-k + tests | stage-2 reranking of stage-1 candidates
 2026-12-15 | hybrid | weighted RRF fusion (c=60) of BM25 and dense + dev-split alpha sweep + retriever tests | pick the fusion weight on dev, never on the test queries
 2026-12-15 | dense | model2vec potion-base-8M static embeddings + exact cosine retrieval | fast keyless dense stage-1, same encoder as rag-eval-lab
