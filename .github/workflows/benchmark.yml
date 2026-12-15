@@ -1,0 +1,36 @@
+name: Benchmark (manual)
+
+# The full SciFact benchmark: downloads the dataset and the cross-encoder, scores all test queries,
+# and uploads results.md, results.json and the chart as an artifact. Run on demand only, never on push,
+# because it is minutes long and downloads data. The numbers committed to the repo come from a local
+# run on the machine named in the README, not from here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bench_queries:
+        description: "How many queries to measure latency on"
+        default: "50"
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install project
+        run: uv pip install --system -e .
+      - name: Run benchmark
+        run: python scripts/run_benchmark.py --bench-queries ${{ github.event.inputs.bench_queries }}
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: rerank-lab-results
+          path: |
+            evals/results.md
+            evals/results.json
+            assets/quality_latency.png
